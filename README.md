@@ -1,5 +1,7 @@
 # Twiggy Genie
 
+**Live app:** https://twiggy-genie-5fvk.onrender.com · **MCP:** `https://twiggy-genie-5fvk.onrender.com/mcp` (the first visit can take about a minute, because the free server sleeps)
+
 Order food by chatting, in Twiggy's own app or from any AI assistant that supports MCP. Built for India AI Open, Round 2.
 
 Safety is in code, not in the prompt. An AI model can suggest food, but it can't add your allergen, break your diet or order without a yes. See [ARCHITECTURE.md](ARCHITECTURE.md).
