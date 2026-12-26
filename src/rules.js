@@ -66,16 +66,31 @@ async function order({ call, said, state }) {
   let best = pick(found);
   let intro = `I found ${best?.name} at ${best?.restaurant}.${reason(found)}`;
   if (!best) {
-    const wanted = said.food.join(' ') || said.cuisine || 'that';
-    // Try something close, but never loosen the price, the time or the safety rules.
-    const near = await call('search_restaurants', { ...filters, query: said.restaurant ?? undefined, cuisine: undefined });
-    best = near.error ? null : pick(near);
-    if (!best) return `I couldn’t find ${wanted} that fits everything you asked for.${reason(found)} Would you like to change the price, the time or the dish?`;
-    intro = `I couldn’t find a safe match for ${wanted}.${reason(found)} Here’s an alternative.`;
+    const wanted = said.food.join(' ') || said.cuisine?.toLowerCase() || 'that';
+    // Look for something similar first: "paneer biryani" becomes any biryani, then any paneer dish.
+    // Price, time and safety rules are never loosened.
+    const similar = said.food.length > 1 ? [...said.food].reverse().map((f) => ({ ...filters, query: [said.restaurant, f].filter(Boolean).join(' ') })) : [];
+    if (found.hidden_for_safety) similar.push({ ...filters, query: said.restaurant ?? undefined, cuisine: undefined });
+    for (const f of similar) {
+      const near = await call('search_restaurants', f);
+      best = near.error ? null : pick(near);
+      if (best) break;
+    }
+    if (!best) return nothingFits({ call, found, filters, wanted });
+    intro = `I couldn’t find ${wanted} that’s right for you.${reason(found)} Here’s the closest I found.`;
   }
   state.lastFilters = filters;
   const added = await call('add_to_cart', { dish_id: best.id, quantity, replace_cart: true });
   return added.error ? added.message : preview(call, intro);
+}
+
+async function nothingFits({ call, found, filters, wanted }) {
+  const start = `I couldn’t find ${wanted} that fits everything you asked for.${reason(found)}`;
+  if (!filters.max_price && !filters.max_eta_minutes) return `${start} Would you like something else?`;
+  const wider = await call('search_restaurants', { ...filters, max_price: undefined, max_eta_minutes: undefined, limit: 20 });
+  const options = wider.error ? [] : wider.restaurants.flatMap((r) => r.dishes.map((d) => ({ ...d, restaurant: r.name }))).sort((a, b) => a.price - b.price);
+  if (!options.length) return `${start} Would you like something else?`;
+  return `${start} The closest is ${options[0].name} at ${options[0].restaurant}: ₹${options[0].price}, about ${options[0].eta_minutes} minutes. Which limit should I change?`;
 }
 
 async function swap({ call, said, state, target }) {

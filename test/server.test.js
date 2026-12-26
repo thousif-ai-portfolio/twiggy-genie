@@ -106,3 +106,10 @@ test('rules take over when the model is over its limit: order, edit, swap, confi
   ev = await say(t, 'yes'); assert.ok(ev.some((e) => e.event === 'order'));
   ev = await say(t, 'my usual please'); assert.equal(ev.find((e) => e.event === 'preview').data.items[0].dish_id, now[0].dish_id);
 });
+test('asking for more than an earlier price limit shows a warning instead of getting stuck', async () => {
+  const t = await token();
+  const total = (ev) => ev.find((e) => e.event === 'preview').data.total;
+  const one = total(await say(t, 'mysore masala dosa under 350'));
+  const ev = await say(t, 'make it two');
+  assert.equal(total(ev), one * 2); assert.match(reply(ev), /above the ₹350 you mentioned/);
+});

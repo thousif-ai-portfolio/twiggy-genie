@@ -22,11 +22,15 @@ export async function chat({ shop, getUser, state, message, emit, llm }) {
   const mayPlace = said.yes && state.pending; // Yes only counts for a preview shown before this message.
   const run = { calls: 0, changed: false, previewed: false, placed: false, usage: { input: 0, output: 0 }, planner: null };
 
+  const cart = shop.viewCart(getUser());
+  // "Make it two" after "under 300" is a new wish: show the new total with a warning instead of refusing it.
+  const asksForMore = cart.items.length > 0 && !said.maxTotal && /\b(make it|one more|another)\b/.test(said.text);
+
   // Every tool call, from either planner, passes through here.
   async function call(name, args = {}) {
     args = { ...args };
     if (name === 'search_restaurants' || name === 'add_to_cart' || name === 'preview_order') args.avoid_allergens = [...new Set([...(args.avoid_allergens ?? []), ...state.avoid])];
-    if (name === 'preview_order') { delete args.max_total; if (state.maxTotal) args.max_total = state.maxTotal; }
+    if (name === 'preview_order') { delete args.max_total; if (state.maxTotal && !asksForMore) args.max_total = state.maxTotal; }
     let out;
     if (name === 'place_order' && (!mayPlace || run.placed)) {
       out = { error: 'needs_yes', message: 'Not placed. Show the preview and wait for the user to say yes.' };
@@ -37,22 +41,23 @@ export async function chat({ shop, getUser, state, message, emit, llm }) {
       emit('tool', { id, name, args, state: 'running' });
       const r = await client.callTool({ name, arguments: args });
       out = r.structuredContent ?? parse(r.content?.[0]?.text);
+      if (name === 'preview_order' && !out.error && state.maxTotal && out.total > state.maxTotal) out.warnings.push(`This is above the ₹${state.maxTotal} you mentioned.`);
       emit('tool', { id, name, state: out.error ? 'refused' : 'done', result: summary(name, out) });
     }
     if (!out.error) {
       if (CHANGES.has(name)) run.changed = true;
-      if (name === 'add_to_cart' || name === 'update_cart') { state.pending = null; run.previewed = false; emit('cart', out); }
+      if (name === 'add_to_cart' || name === 'update_cart') { state.pending = null; run.previewed = false; run.previewError = null; emit('cart', out); }
       if (name === 'preview_order') { state.pending = { id: out.confirmation_id, overBudget: out.over_budget }; run.previewed = true; emit('preview', out); }
       if (name === 'place_order') {
         state.pending = out.placed ? null : { id: out.confirmation_id, overBudget: true };
         if (out.placed) { state.maxTotal = null; emit('order', out.order); emit('cart', await call('view_cart')); }
       }
     } else if (name === 'place_order' && out.error !== 'needs_yes') state.pending = null;
+    else if (name === 'preview_order') run.previewError = out.message;
     return out;
   }
 
   try {
-    const cart = shop.viewCart(getUser());
     let reply = said.yes ? null : clarifyingQuestion(said, cart.items.length > 0);
     if (reply) run.planner = 'question';
     if (!reply && llm) {
@@ -69,8 +74,9 @@ export async function chat({ shop, getUser, state, message, emit, llm }) {
     // The user must always see a real preview after the cart changes, even if the planner forgot.
     const now = shop.viewCart(getUser());
     if (run.changed && now.items.length && !run.previewed && !state.pending) {
-      const p = await call('preview_order');
-      reply += p.error ? ` ${p.message}` : ' Shall I place this order?';
+      const p = run.previewError ? { error: true, message: run.previewError } : await call('preview_order');
+      if (!p.error) reply += ' Shall I place this order?';
+      else if (!reply.includes(p.message)) reply += ` ${p.message}`;
     }
     state.history.push({ role: 'user', content: message }, { role: 'assistant', content: reply });
     state.history = state.history.slice(-16);
