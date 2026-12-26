@@ -83,11 +83,11 @@ function showOrder(o) {
     ...(['PLACED', 'ACCEPTED'].includes(o.status) ? [el('button', { type: 'button', textContent: 'Cancel order', onclick: () => send('cancel my order') })] : []));
 }
 
-let sending = false;
+let sending = false; let byVoice = false;
 async function send(text) {
   text = text.trim();
   if (!text || sending) return;
-  sending = true; $('message').value = ''; ideas([]); addMessage(text, true);
+  sending = true; const spoken = byVoice; byVoice = false; window.speechSynthesis?.cancel(); $('message').value = ''; ideas([]); addMessage(text, true);
   const steps = el('ul', { className: 'steps' }); $('log').append(steps);
   let bubble = null; let next = []; const rows = new Map();
   const on = {
@@ -102,7 +102,7 @@ async function send(text) {
     cart: showCart,
     preview(p) { showCart(p); next = ['Yes, place it', 'No']; },
     order(o) { showOrder(o); next = []; },
-    reply(r) { bubble ??= addMessage(''); bubble.textContent = r.text; if (/confirm once more/.test(r.text)) next = ['Yes, place it', 'No']; },
+    reply(r) { bubble ??= addMessage(''); bubble.textContent = r.text; if (spoken) say(r.text); if (/confirm once more/.test(r.text)) next = ['Yes, place it', 'No']; },
     failed(f) { on.reset(); addMessage(f.message); },
   };
   try {
@@ -124,15 +124,23 @@ async function send(text) {
 }
 $('composer').onsubmit = (e) => { e.preventDefault(); send($('message').value); };
 
+// A message that was spoken gets a spoken answer. A typed one stays silent.
+function say(text) {
+  if (!window.speechSynthesis) return;
+  speechSynthesis.cancel();
+  speechSynthesis.speak(Object.assign(new SpeechSynthesisUtterance(text.replaceAll('×', '').replace(/₹\s?(\d[\d,]*\d|\d)/g, '$1 rupees')), { lang: 'en-IN' }));
+}
+
 const Speech = window.SpeechRecognition ?? window.webkitSpeechRecognition;
 if (Speech) {
   $('mic').hidden = false;
   $('mic').onclick = () => {
     const r = Object.assign(new Speech(), { lang: 'en-IN' });
     $('mic').textContent = 'Listening'; $('mic').disabled = true;
-    r.onresult = (e) => { $('message').value = e.results[0][0].transcript; }; // The user can check it before sending.
+    r.onresult = (e) => { $('message').value = e.results[0][0].transcript; byVoice = true; }; // The user can check it before sending.
     r.onerror = (e) => { if (e.error !== 'aborted') addMessage(e.error === 'not-allowed' ? 'Allow the microphone in your browser to speak.' : 'I didn’t catch that. Please try again.'); };
     r.onend = () => { $('mic').textContent = 'Speak'; $('mic').disabled = false; $('message').focus(); };
+    window.speechSynthesis?.cancel(); // Don't let Genie's own voice into the microphone.
     r.start();
   };
 }

@@ -19,19 +19,19 @@ Open http://localhost:3000. Genie works without an AI model by using simple rule
 
 ## Connect an AI app
 
-Sign up, choose **Connect an AI app** and create a token. Then add this to Claude Desktop's config, using your own address:
+Sign up, choose **Connect an AI app** and create a token. Then add this to Claude Desktop's config:
 
 ```json
 { "mcpServers": { "twiggy": {
   "command": "npx",
-  "args": ["-y", "mcp-remote", "https://YOUR-APP/mcp", "--header", "Authorization: Bearer YOUR_TOKEN"]
+  "args": ["-y", "mcp-remote", "https://twiggy-genie-5fvk.onrender.com/mcp", "--header", "Authorization: Bearer YOUR_TOKEN"]
 } } }
 ```
 
 ### Get a test token
 
 ```sh
-curl -X POST https://YOUR-APP/api/eval/token -H "Content-Type: application/json" \
+curl -X POST https://twiggy-genie-5fvk.onrender.com/api/eval/token -H "Content-Type: application/json" \
   -d '{"diet":"veg","allergens":["peanut"],"city":"Bengaluru","budget":500}'
 ```
 
@@ -40,7 +40,7 @@ This creates a new user and returns `{"token":"..."}`. Send it to `POST /mcp` as
 To try it with MCP Inspector:
 
 ```sh
-npx @modelcontextprotocol/inspector --cli https://YOUR-APP/mcp --transport http \
+npx @modelcontextprotocol/inspector --cli https://twiggy-genie-5fvk.onrender.com/mcp --transport http \
   --header "Authorization: Bearer YOUR_TOKEN" --method tools/list
 ```
 
@@ -72,7 +72,7 @@ What the failures changed:
 ## What works
 
 - All required features (M1 to M6), plus streaming with a visible tool trace, your usual order, and live tracking in the chat.
-- Bonus: voice input in Chrome, common Hinglish phrases, and suggestions by time of day.
+- Bonus: voice ordering in Chrome (speak, and Genie answers aloud), common Hinglish phrases, and suggestions by time of day.
 - Not built: group orders and weather suggestions.
 
 Tests: `npm test`. They check all 3,000 dishes against four profiles.
