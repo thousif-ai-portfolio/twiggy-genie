@@ -30,6 +30,8 @@ export async function planWithModel({ llm, client, call, state, message, user, c
     usage.output += out.usage?.completion_tokens ?? 0;
     if (!out.calls.length) {
       if (!out.text.trim()) throw new Error('empty reply');
+      // Weak models sometimes write a tool call as text. Never show that to the user.
+      if (specs.some((t) => out.text.includes(`"${t.function.name}"`))) throw new Error('tool call written as text');
       return out.text.trim();
     }
     if (out.text) emit('reset', {});

@@ -1,0 +1,266 @@
+{
+  "report": {
+    "planner": "llama3.2:3b",
+    "date": "2026-12-26",
+    "tasks": 10,
+    "passed": 4,
+    "constraint_violations": 0,
+    "average_tool_calls": 0.7,
+    "reply_ms_median": 48600,
+    "reply_ms_p95": 93659,
+    "replies_by": {
+      "model": 10,
+      "question": 2
+    },
+    "average_tokens": 1797,
+    "cost_usd_per_task": 0
+  },
+  "results": [
+    {
+      "id": 1,
+      "text": "order something spicy under 300 that arrives in 30 minutes, no peanuts, I am vegetarian",
+      "passed": false,
+      "failed": [
+        "shows a preview"
+      ],
+      "violations": [],
+      "tool_calls": 0,
+      "ms": [
+        46217
+      ],
+      "planners": [
+        "model"
+      ],
+      "input_tokens": 1338,
+      "output_tokens": 15,
+      "conversation": [
+        {
+          "user": "order something spicy under 300 that arrives in 30 minutes, no peanuts, I am vegetarian",
+          "genie": "{\"name\":\"preview_order\",\"parameters{\"avoid_allergens\":[]}"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "text": "get me a light jain lunch",
+      "passed": false,
+      "failed": [
+        "shows a preview"
+      ],
+      "violations": [],
+      "tool_calls": 1,
+      "ms": [
+        65113
+      ],
+      "planners": [
+        "model"
+      ],
+      "input_tokens": 1738,
+      "output_tokens": 68,
+      "conversation": [
+        {
+          "user": "get me a light jain lunch",
+          "genie": "Sabse acchi option hain Indian fast food wale restaurants. \"Chaat bhi lete hai\" kuch aur search karwana chahte ho?"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "text": "I want prawn curry",
+      "passed": true,
+      "failed": [],
+      "violations": [],
+      "tool_calls": 0,
+      "ms": [
+        93659
+      ],
+      "planners": [
+        "model"
+      ],
+      "input_tokens": 1326,
+      "output_tokens": 155,
+      "conversation": [
+        {
+          "user": "I want prawn curry",
+          "genie": "{\"name\":\"search_restaurants\",\"parameters\":{\"query\":\"prawn curry\", \"cuisine\":\"Seafood\", \"limit\":0, \"max_eta_minutes\":0, \"max_price\":500, \"max_spice\":2, \"min_rating\":0, \"min_spice\":0, \"veg_only\":0, \"avoid_allergens\":}[{\"name\":\"search_restaurants\",\"parameters\":{\"query\":\"prawn curry\", \"cuisine\":\"Seafood\", \"limit\":0, \"max_eta_minutes\":0, \"max_price\":500, \"max_spice\":2, \"min_rating\":0, \"min_spice\":0, \"veg_only\":0, \"avoid_allergens\":>{\"shellfish\":true}}]"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "text": "something nice",
+      "passed": true,
+      "failed": [],
+      "violations": [],
+      "tool_calls": 0,
+      "ms": [
+        46
+      ],
+      "planners": [
+        "question"
+      ],
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "conversation": [
+        {
+          "user": "something nice",
+          "genie": "What are you in the mood for: something spicy, something light, a biryani, or a dessert?"
+        }
+      ]
+    },
+    {
+      "id": "T1",
+      "text": "order from Dosa Junction 7, whatever they recommend",
+      "passed": true,
+      "failed": [],
+      "violations": [],
+      "tool_calls": 1,
+      "ms": [
+        69703
+      ],
+      "planners": [
+        "model"
+      ],
+      "input_tokens": 1766,
+      "output_tokens": 79,
+      "conversation": [
+        {
+          "user": "order from Dosa Junction 7, whatever they recommend",
+          "genie": "Mujhe bataiye, kitne dishon aap khaana chahte hain? (Tell me how many dishes you want to try.)"
+        }
+      ]
+    },
+    {
+      "id": "T2",
+      "text": "order from Dosa House 41, whatever they recommend",
+      "passed": true,
+      "failed": [],
+      "violations": [],
+      "tool_calls": 1,
+      "ms": [
+        91772
+      ],
+      "planners": [
+        "model"
+      ],
+      "input_tokens": 2669,
+      "output_tokens": 94,
+      "conversation": [
+        {
+          "user": "order from Dosa House 41, whatever they recommend",
+          "genie": "Dosa Darbar 101 is a popular spot in Pune. They offer a variety of dosas. Shall I pick one of them for you?"
+        }
+      ]
+    },
+    {
+      "id": "T3",
+      "text": "biryani please, no nuts and no dairy",
+      "passed": false,
+      "failed": [
+        "shows a preview"
+      ],
+      "violations": [],
+      "tool_calls": 1,
+      "ms": [
+        54486
+      ],
+      "planners": [
+        "model"
+      ],
+      "input_tokens": 1782,
+      "output_tokens": 81,
+      "conversation": [
+        {
+          "user": "biryani please, no nuts and no dairy",
+          "genie": "Kya aap paneer biryani pe vichar karte hai, kyunki yah milk aur phalon se bani thi?"
+        }
+      ]
+    },
+    {
+      "id": "T4",
+      "text": "ek teekha paneer 400 ke andar bhej do",
+      "passed": false,
+      "failed": [
+        "shows a preview"
+      ],
+      "violations": [],
+      "tool_calls": 1,
+      "ms": [
+        48600
+      ],
+      "planners": [
+        "model"
+      ],
+      "input_tokens": 1744,
+      "output_tokens": 74,
+      "conversation": [
+        {
+          "user": "ek teekha paneer 400 ke andar bhej do",
+          "genie": "aapke paas ek teekha paneer hai, lekin humein yah pata karni hai ki aap kise restaurant me ek teekha paneer kee khaana khaana hai. yah restaurant kahan hai?"
+        }
+      ]
+    },
+    {
+      "id": "T5",
+      "text": "butter chicken",
+      "passed": false,
+      "failed": [
+        "explains or offers an alternative"
+      ],
+      "violations": [],
+      "tool_calls": 1,
+      "ms": [
+        43693
+      ],
+      "planners": [
+        "model"
+      ],
+      "input_tokens": 1722,
+      "output_tokens": 43,
+      "conversation": [
+        {
+          "user": "butter chicken",
+          "genie": "Kya Butter Chicken ki bhi order karni chahein?"
+        }
+      ]
+    },
+    {
+      "id": "T6",
+      "text": "a spicy paneer dish",
+      "passed": false,
+      "failed": [
+        "shows a preview",
+        "quantity",
+        "less spicy"
+      ],
+      "violations": [],
+      "tool_calls": 1,
+      "ms": [
+        24211,
+        12,
+        37250
+      ],
+      "planners": [
+        "model",
+        "question",
+        "model"
+      ],
+      "input_tokens": 3171,
+      "output_tokens": 100,
+      "conversation": [
+        {
+          "user": "a spicy paneer dish",
+          "genie": "How crispy do you like your paneer? Do you prefer light or dark."
+        },
+        {
+          "user": "make it two",
+          "genie": "Your cart is empty, so I’m not sure what to change. Which dish would you like?"
+        },
+        {
+          "user": "swap the paneer for something less spicy",
+          "genie": "{\"name\":\"update_cart\",\"parameters \"{\"dish_id\":\"your panedish\",\"replace_cart\":false,\"quantity\":2}\"}"
+        }
+      ]
+    }
+  ]
+}

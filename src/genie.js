@@ -62,7 +62,11 @@ export async function chat({ shop, getUser, state, message, emit, llm }) {
     if (reply) run.planner = 'question';
     if (!reply && llm) {
       try {
-        reply = await planWithModel({ llm, client, call, state, message, user: getUser(), cart, emit, usage: run.usage });
+        const answer = await planWithModel({ llm, client, call, state, message, user: getUser(), cart, emit, usage: run.usage });
+        // Naming a dish is enough to act on. If the model only chatted, the rules do the search.
+        const named = said.food.length || said.cuisine || said.restaurant;
+        if (!run.calls && named && !cart.items.length && !message.includes('?')) throw new Error('named a dish but nothing was searched');
+        reply = answer;
         run.planner = 'model';
       } catch (err) {
         console.warn('Model unavailable, using rules:', err.message);

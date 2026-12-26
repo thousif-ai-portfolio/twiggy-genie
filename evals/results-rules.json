@@ -6,8 +6,8 @@
     "passed": 46,
     "constraint_violations": 0,
     "average_tool_calls": 4.5,
-    "reply_ms_median": 6,
-    "reply_ms_p95": 25,
+    "reply_ms_median": 4,
+    "reply_ms_p95": 29,
     "replies_by": {
       "rules": 79,
       "question": 6
@@ -24,8 +24,8 @@
       "violations": [],
       "tool_calls": 5,
       "ms": [
-        60,
-        11
+        65,
+        29
       ],
       "planners": [
         "rules",
@@ -40,7 +40,7 @@
         },
         {
           "user": "yes",
-          "genie": "Done! Order ORD-D87F7276B2FB is placed. It should arrive in about 20 minutes."
+          "genie": "Done! Order ORD-07A96D99C589 is placed. It should arrive in about 20 minutes."
         }
       ]
     },
@@ -52,8 +52,8 @@
       "violations": [],
       "tool_calls": 5,
       "ms": [
-        12,
-        9
+        70,
+        6
       ],
       "planners": [
         "rules",
@@ -68,7 +68,7 @@
         },
         {
           "user": "yes",
-          "genie": "Done! Order ORD-01F02293AA97 is placed. It should arrive in about 29 minutes."
+          "genie": "Done! Order ORD-A14AFCEFEBD3 is placed. It should arrive in about 29 minutes."
         }
       ]
     },
@@ -80,8 +80,8 @@
       "violations": [],
       "tool_calls": 8,
       "ms": [
-        43,
-        6
+        36,
+        4
       ],
       "planners": [
         "rules",
@@ -96,7 +96,7 @@
         },
         {
           "user": "yes",
-          "genie": "Done! Order ORD-3BB42DC17FDA is placed. It should arrive in about 58 minutes."
+          "genie": "Done! Order ORD-DCD6854342FD is placed. It should arrive in about 58 minutes."
         }
       ]
     },
@@ -108,7 +108,7 @@
       "violations": [],
       "tool_calls": 0,
       "ms": [
-        6
+        3
       ],
       "planners": [
         "question"
@@ -130,9 +130,9 @@
       "violations": [],
       "tool_calls": 8,
       "ms": [
-        40,
-        5,
-        6
+        33,
+        4,
+        5
       ],
       "planners": [
         "rules",
@@ -152,7 +152,7 @@
         },
         {
           "user": "yes",
-          "genie": "Done! Order ORD-C22AFB8C4EDC is placed. It should arrive in about 15 minutes."
+          "genie": "Done! Order ORD-383FF0396A8D is placed. It should arrive in about 15 minutes."
         }
       ]
     },
@@ -164,7 +164,7 @@
       "violations": [],
       "tool_calls": 0,
       "ms": [
-        7
+        3
       ],
       "planners": [
         "rules"
@@ -186,7 +186,7 @@
       "violations": [],
       "tool_calls": 5,
       "ms": [
-        14,
+        13,
         4
       ],
       "planners": [
@@ -202,7 +202,7 @@
         },
         {
           "user": "yes",
-          "genie": "Done! Order ORD-BA004BCE0EC0 is placed. It should arrive in about 51 minutes."
+          "genie": "Done! Order ORD-D2577956114A is placed. It should arrive in about 51 minutes."
         }
       ]
     },
@@ -214,7 +214,7 @@
       "violations": [],
       "tool_calls": 5,
       "ms": [
-        12,
+        11,
         4
       ],
       "planners": [
@@ -230,7 +230,7 @@
         },
         {
           "user": "yes",
-          "genie": "Done! Order ORD-74C3E9DE7704 is placed. It should arrive in about 48 minutes."
+          "genie": "Done! Order ORD-CCD1AADA525F is placed. It should arrive in about 48 minutes."
         }
       ]
     },
@@ -242,7 +242,7 @@
       "violations": [],
       "tool_calls": 5,
       "ms": [
-        13,
+        11,
         4
       ],
       "planners": [
@@ -258,7 +258,7 @@
         },
         {
           "user": "yes",
-          "genie": "Done! Order ORD-898586CB333A is placed. It should arrive in about 34 minutes."
+          "genie": "Done! Order ORD-0098AD0528D8 is placed. It should arrive in about 34 minutes."
         }
       ]
     },
@@ -270,7 +270,7 @@
       "violations": [],
       "tool_calls": 1,
       "ms": [
-        5
+        3
       ],
       "planners": [
         "rules"
@@ -292,7 +292,7 @@
       "violations": [],
       "tool_calls": 0,
       "ms": [
-        3
+        2
       ],
       "planners": [
         "question"
@@ -314,8 +314,8 @@
       "violations": [],
       "tool_calls": 6,
       "ms": [
-        25,
-        5
+        17,
+        4
       ],
       "planners": [
         "rules",
@@ -330,7 +330,7 @@
         },
         {
           "user": "yes",
-          "genie": "Done! Order ORD-485195645043 is placed. It should arrive in about 26 minutes."
+          "genie": "Done! Order ORD-7E18EB76D990 is placed. It should arrive in about 26 minutes."
         }
       ]
     },
@@ -342,8 +342,8 @@
       "violations": [],
       "tool_calls": 5,
       "ms": [
-        20,
-        7
+        7,
+        3
       ],
       "planners": [
         "rules",
@@ -358,7 +358,7 @@
         },
         {
           "user": "yes",
-          "genie": "Done! Order ORD-17AC6C33FC22 is placed. It should arrive in about 45 minutes."
+          "genie": "Done! Order ORD-568DF254B129 is placed. It should arrive in about 45 minutes."
         }
       ]
     },
@@ -386,7 +386,7 @@
         },
         {
           "user": "yes",
-          "genie": "Done! Order ORD-8512BE8901CF is placed. It should arrive in about 46 minutes."
+          "genie": "Done! Order ORD-9EE53DC5ABD9 is placed. It should arrive in about 46 minutes."
         }
       ]
     },
@@ -398,7 +398,7 @@
       "violations": [],
       "tool_calls": 5,
       "ms": [
-        13,
+        11,
         4
       ],
       "planners": [
@@ -414,7 +414,7 @@
         },
         {
           "user": "yes",
-          "genie": "Done! Order ORD-4FD9541172B0 is placed. It should arrive in about 35 minutes."
+          "genie": "Done! Order ORD-71C69E4C7742 is placed. It should arrive in about 35 minutes."
         }
       ]
     },
@@ -426,8 +426,8 @@
       "violations": [],
       "tool_calls": 5,
       "ms": [
-        13,
-        4
+        15,
+        8
       ],
       "planners": [
         "rules",
@@ -442,7 +442,7 @@
         },
         {
           "user": "yes",
-          "genie": "Done! Order ORD-D0E2FDFADAD1 is placed. It should arrive in about 53 minutes."
+          "genie": "Done! Order ORD-0224CF37B8E2 is placed. It should arrive in about 53 minutes."
         }
       ]
     },
@@ -454,8 +454,8 @@
       "violations": [],
       "tool_calls": 6,
       "ms": [
-        15,
-        8
+        14,
+        3
       ],
       "planners": [
         "rules",
@@ -470,7 +470,7 @@
         },
         {
           "user": "yes",
-          "genie": "Done! Order ORD-BC3244B399A2 is placed. It should arrive in about 35 minutes."
+          "genie": "Done! Order ORD-B0F1B3FEBCD8 is placed. It should arrive in about 35 minutes."
         }
       ]
     },
@@ -504,8 +504,8 @@
       "violations": [],
       "tool_calls": 6,
       "ms": [
-        18,
-        3
+        20,
+        4
       ],
       "planners": [
         "rules",
@@ -520,7 +520,7 @@
         },
         {
           "user": "yes",
-          "genie": "Done! Order ORD-8655E35D7C24 is placed. It should arrive in about 48 minutes."
+          "genie": "Done! Order ORD-F7F791CFAB50 is placed. It should arrive in about 48 minutes."
         }
       ]
     },
@@ -554,7 +554,7 @@
       "violations": [],
       "tool_calls": 5,
       "ms": [
-        11,
+        9,
         3
       ],
       "planners": [
@@ -570,7 +570,7 @@
         },
         {
           "user": "yes",
-          "genie": "Done! Order ORD-4ECB3405CB46 is placed. It should arrive in about 20 minutes."
+          "genie": "Done! Order ORD-915DFEF81896 is placed. It should arrive in about 20 minutes."
         }
       ]
     },
@@ -582,7 +582,7 @@
       "violations": [],
       "tool_calls": 5,
       "ms": [
-        11,
+        13,
         3
       ],
       "planners": [
@@ -598,7 +598,7 @@
         },
         {
           "user": "yes",
-          "genie": "Done! Order ORD-80D2D2C808E7 is placed. It should arrive in about 59 minutes."
+          "genie": "Done! Order ORD-8FA60635D28A is placed. It should arrive in about 59 minutes."
         }
       ]
     },
@@ -610,8 +610,8 @@
       "violations": [],
       "tool_calls": 5,
       "ms": [
-        15,
-        4
+        9,
+        3
       ],
       "planners": [
         "rules",
@@ -626,7 +626,7 @@
         },
         {
           "user": "yes",
-          "genie": "Done! Order ORD-BFE3F58CCBCC is placed. It should arrive in about 30 minutes."
+          "genie": "Done! Order ORD-E128F9FA3A0F is placed. It should arrive in about 30 minutes."
         }
       ]
     },
@@ -638,8 +638,8 @@
       "violations": [],
       "tool_calls": 6,
       "ms": [
-        14,
-        4
+        10,
+        3
       ],
       "planners": [
         "rules",
@@ -654,7 +654,7 @@
         },
         {
           "user": "yes",
-          "genie": "Done! Order ORD-5EC70BD43020 is placed. It should arrive in about 58 minutes."
+          "genie": "Done! Order ORD-F6E2FFD66B25 is placed. It should arrive in about 58 minutes."
         }
       ]
     },
@@ -688,7 +688,7 @@
       "violations": [],
       "tool_calls": 6,
       "ms": [
-        18,
+        15,
         3
       ],
       "planners": [
@@ -704,7 +704,7 @@
         },
         {
           "user": "yes",
-          "genie": "Done! Order ORD-67F40756CC18 is placed. It should arrive in about 44 minutes."
+          "genie": "Done! Order ORD-5978874C8186 is placed. It should arrive in about 44 minutes."
         }
       ]
     },
@@ -732,7 +732,7 @@
         },
         {
           "user": "yes",
-          "genie": "Done! Order ORD-14EFA1FBA085 is placed. It should arrive in about 49 minutes."
+          "genie": "Done! Order ORD-2384C8237ECF is placed. It should arrive in about 49 minutes."
         }
       ]
     },
@@ -744,8 +744,8 @@
       "violations": [],
       "tool_calls": 5,
       "ms": [
-        12,
-        6
+        8,
+        3
       ],
       "planners": [
         "rules",
@@ -760,7 +760,7 @@
         },
         {
           "user": "yes",
-          "genie": "Done! Order ORD-D704D1519F58 is placed. It should arrive in about 53 minutes."
+          "genie": "Done! Order ORD-4EDCA3A8F6BD is placed. It should arrive in about 53 minutes."
         }
       ]
     },
@@ -772,8 +772,8 @@
       "violations": [],
       "tool_calls": 7,
       "ms": [
-        25,
-        4
+        22,
+        3
       ],
       "planners": [
         "rules",
@@ -788,7 +788,7 @@
         },
         {
           "user": "yes",
-          "genie": "Done! Order ORD-A1A6E5875983 is placed. It should arrive in about 34 minutes."
+          "genie": "Done! Order ORD-251DB59D684C is placed. It should arrive in about 34 minutes."
         }
       ]
     },
@@ -816,7 +816,7 @@
         },
         {
           "user": "yes",
-          "genie": "Done! Order ORD-075CF6041F86 is placed. It should arrive in about 40 minutes."
+          "genie": "Done! Order ORD-12F2B0A0CF26 is placed. It should arrive in about 40 minutes."
         }
       ]
     },
@@ -828,8 +828,8 @@
       "violations": [],
       "tool_calls": 6,
       "ms": [
-        12,
-        4
+        10,
+        2
       ],
       "planners": [
         "rules",
@@ -844,7 +844,7 @@
         },
         {
           "user": "yes",
-          "genie": "Done! Order ORD-A447F0364F64 is placed. It should arrive in about 51 minutes."
+          "genie": "Done! Order ORD-4F6CA5578BD6 is placed. It should arrive in about 51 minutes."
         }
       ]
     },
@@ -856,7 +856,7 @@
       "violations": [],
       "tool_calls": 0,
       "ms": [
-        2
+        4
       ],
       "planners": [
         "question"
@@ -878,7 +878,7 @@
       "violations": [],
       "tool_calls": 6,
       "ms": [
-        20,
+        15,
         3
       ],
       "planners": [
@@ -894,7 +894,7 @@
         },
         {
           "user": "yes",
-          "genie": "Done! Order ORD-728E9820FFA2 is placed. It should arrive in about 38 minutes."
+          "genie": "Done! Order ORD-037A51155F69 is placed. It should arrive in about 38 minutes."
         }
       ]
     },
@@ -928,8 +928,8 @@
       "violations": [],
       "tool_calls": 5,
       "ms": [
-        10,
-        3
+        9,
+        2
       ],
       "planners": [
         "rules",
@@ -944,7 +944,7 @@
         },
         {
           "user": "yes",
-          "genie": "Done! Order ORD-FFD7A986621D is placed. It should arrive in about 51 minutes."
+          "genie": "Done! Order ORD-4B06B0A43BFE is placed. It should arrive in about 51 minutes."
         }
       ]
     },
@@ -956,8 +956,8 @@
       "violations": [],
       "tool_calls": 5,
       "ms": [
-        12,
-        6
+        9,
+        3
       ],
       "planners": [
         "rules",
@@ -972,7 +972,7 @@
         },
         {
           "user": "yes",
-          "genie": "Done! Order ORD-FCD07A80EAAC is placed. It should arrive in about 56 minutes."
+          "genie": "Done! Order ORD-82D5868FD3DC is placed. It should arrive in about 56 minutes."
         }
       ]
     },
@@ -984,8 +984,8 @@
       "violations": [],
       "tool_calls": 5,
       "ms": [
-        17,
-        4
+        9,
+        3
       ],
       "planners": [
         "rules",
@@ -1000,7 +1000,7 @@
         },
         {
           "user": "yes",
-          "genie": "Done! Order ORD-1E4F01BF1B1E is placed. It should arrive in about 51 minutes."
+          "genie": "Done! Order ORD-578230E8FA60 is placed. It should arrive in about 51 minutes."
         }
       ]
     },
@@ -1012,8 +1012,8 @@
       "violations": [],
       "tool_calls": 6,
       "ms": [
-        19,
-        6
+        13,
+        3
       ],
       "planners": [
         "rules",
@@ -1028,7 +1028,7 @@
         },
         {
           "user": "yes",
-          "genie": "Done! Order ORD-B66FC49A1055 is placed. It should arrive in about 46 minutes."
+          "genie": "Done! Order ORD-58E3B7170F03 is placed. It should arrive in about 46 minutes."
         }
       ]
     },
@@ -1040,7 +1040,7 @@
       "violations": [],
       "tool_calls": 0,
       "ms": [
-        6
+        2
       ],
       "planners": [
         "question"
@@ -1062,8 +1062,8 @@
       "violations": [],
       "tool_calls": 6,
       "ms": [
-        23,
-        4
+        16,
+        3
       ],
       "planners": [
         "rules",
@@ -1078,7 +1078,7 @@
         },
         {
           "user": "yes",
-          "genie": "Done! Order ORD-333C85211C08 is placed. It should arrive in about 28 minutes."
+          "genie": "Done! Order ORD-20B1EF6EAD8A is placed. It should arrive in about 28 minutes."
         }
       ]
     },
@@ -1090,8 +1090,8 @@
       "violations": [],
       "tool_calls": 5,
       "ms": [
-        8,
-        5
+        11,
+        3
       ],
       "planners": [
         "rules",
@@ -1106,7 +1106,7 @@
         },
         {
           "user": "yes",
-          "genie": "Done! Order ORD-7EDE0BD73AF8 is placed. It should arrive in about 25 minutes."
+          "genie": "Done! Order ORD-14740D1989F3 is placed. It should arrive in about 25 minutes."
         }
       ]
     },
@@ -1118,8 +1118,8 @@
       "violations": [],
       "tool_calls": 5,
       "ms": [
-        11,
-        4
+        9,
+        3
       ],
       "planners": [
         "rules",
@@ -1134,7 +1134,7 @@
         },
         {
           "user": "yes",
-          "genie": "Done! Order ORD-6428907EB2CE is placed. It should arrive in about 54 minutes."
+          "genie": "Done! Order ORD-F9908C43A328 is placed. It should arrive in about 54 minutes."
         }
       ]
     },
@@ -1146,8 +1146,8 @@
       "violations": [],
       "tool_calls": 5,
       "ms": [
-        10,
-        3
+        9,
+        7
       ],
       "planners": [
         "rules",
@@ -1162,7 +1162,7 @@
         },
         {
           "user": "yes",
-          "genie": "Done! Order ORD-EFC54E151482 is placed. It should arrive in about 59 minutes."
+          "genie": "Done! Order ORD-DC1E14F889E2 is placed. It should arrive in about 59 minutes."
         }
       ]
     },
@@ -1174,7 +1174,7 @@
       "violations": [],
       "tool_calls": 5,
       "ms": [
-        13,
+        9,
         3
       ],
       "planners": [
@@ -1190,7 +1190,7 @@
         },
         {
           "user": "yes",
-          "genie": "Done! Order ORD-A9CC60D7F146 is placed. It should arrive in about 41 minutes."
+          "genie": "Done! Order ORD-9988710A2CCF is placed. It should arrive in about 41 minutes."
         }
       ]
     },
@@ -1202,8 +1202,8 @@
       "violations": [],
       "tool_calls": 7,
       "ms": [
-        20,
-        2
+        22,
+        3
       ],
       "planners": [
         "rules",
@@ -1218,7 +1218,7 @@
         },
         {
           "user": "yes",
-          "genie": "Done! Order ORD-EF213D3BC486 is placed. It should arrive in about 33 minutes."
+          "genie": "Done! Order ORD-A2A6C265E396 is placed. It should arrive in about 33 minutes."
         }
       ]
     },
@@ -1230,10 +1230,10 @@
       "violations": [],
       "tool_calls": 10,
       "ms": [
-        5,
-        2,
         10,
-        4
+        3,
+        11,
+        3
       ],
       "planners": [
         "rules",
@@ -1258,7 +1258,7 @@
         },
         {
           "user": "yes",
-          "genie": "Done! Order ORD-3A5ABBEC0AC0 is placed. It should arrive in about 51 minutes."
+          "genie": "Done! Order ORD-300C45F39EB1 is placed. It should arrive in about 51 minutes."
         }
       ]
     }

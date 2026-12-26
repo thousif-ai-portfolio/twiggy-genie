@@ -119,6 +119,7 @@ async function send(text) {
       $('log').scrollTop = $('log').scrollHeight;
     }
     ideas(next);
+    $('log').scrollTop = $('log').scrollHeight;
   } catch (err) { addMessage(err.message || 'Something went wrong. Please try again.'); $('message').value = text; } finally { sending = false; $('message').focus(); }
 }
 $('composer').onsubmit = (e) => { e.preventDefault(); send($('message').value); };

@@ -114,3 +114,10 @@ test('asking for more than an earlier price limit shows a warning instead of get
   const ev = await say(t, 'make it two');
   assert.equal(total(ev), one * 2); assert.match(reply(ev), /above the ₹350 you mentioned/);
 });
+test('a tool call written as text, or idle chat about a named dish, is never shown; the rules answer instead', async () => {
+  for (const bad of ['{"name":"preview_order","parameters":{}}', 'How crispy do you like it?']) {
+    script.push(bad);
+    const ev = await say(await token(), 'mysore masala dosa');
+    assert.match(reply(ev), /Shall I place/); assert.doesNotMatch(reply(ev), /preview_order|crispy/);
+  }
+});
