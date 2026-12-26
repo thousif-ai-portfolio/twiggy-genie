@@ -28,7 +28,7 @@ export async function chat({ shop, getUser, state, message, emit, llm }) {
 
   // Every tool call, from either planner, passes through here.
   async function call(name, args = {}) {
-    args = { ...args };
+    args = tidy(args);
     if (name === 'search_restaurants' || name === 'add_to_cart' || name === 'preview_order') args.avoid_allergens = [...new Set([...(args.avoid_allergens ?? []), ...state.avoid])];
     if (name === 'preview_order') { delete args.max_total; if (state.maxTotal && !asksForMore) args.max_total = state.maxTotal; }
     let out;
@@ -85,6 +85,9 @@ export async function chat({ shop, getUser, state, message, emit, llm }) {
   } finally { await client.close(); await server.close(); }
 }
 
+// Smaller models often send "300" or "true" as text, or null for a field they don't need.
+const tidy = (args) => Object.fromEntries(Object.entries(args).filter(([, v]) => v !== null && v !== '')
+  .map(([k, v]) => [k, k !== 'query' && typeof v === 'string' && /^(true|false|\d+(\.\d+)?)$/.test(v) ? JSON.parse(v) : v]));
 const parse = (t) => { try { return JSON.parse(t); } catch { return { error: 'bad_input', message: String(t ?? 'The tool failed.').slice(0, 300) }; } };
 function summary(name, out) {
   if (out.error) return out.message;

@@ -66,7 +66,7 @@ async function order({ call, said, state }) {
   let best = pick(found);
   let intro = `I found ${best?.name} at ${best?.restaurant}.${reason(found)}`;
   if (!best) {
-    const wanted = said.food.join(' ') || said.cuisine?.toLowerCase() || 'that';
+    const wanted = said.food.join(' ') || (said.cuisine === 'Desserts' ? 'a dessert' : said.cuisine && `${said.cuisine} food`) || 'something';
     // Look for something similar first: "paneer biryani" becomes any biryani, then any paneer dish.
     // Price, time and safety rules are never loosened.
     const similar = said.food.length > 1 ? [...said.food].reverse().map((f) => ({ ...filters, query: [said.restaurant, f].filter(Boolean).join(' ') })) : [];

@@ -47,6 +47,9 @@ export function createCommerce(db, { stepMs = 20_000, now = Date.now } = {}) {
     const avoid = parseAllergens(f.avoid_allergens ?? []);
     const words = (f.query ?? '').toLowerCase().split(/[^a-z0-9]+/).filter((w) => w.length > 1 || /\d/.test(w)).map((w) => (w.length > 3 ? w.replace(/s$/, '') : w));
     const cuisine = f.cuisine?.toLowerCase();
+    const inName = (d) => words.every((w) => d.name.toLowerCase().includes(w));
+    // "chicken biryani" means the dish. Restaurant names count only when no dish has that name.
+    const dishNamed = words.length > 0 && db.prepare('SELECT d.name FROM dishes d JOIN restaurants r ON r.id = d.restaurant_id WHERE r.city = ?').all(user.city).some(inName);
     const found = [];
     let blocked = 0;
     let blockedExample = null;
@@ -59,7 +62,7 @@ export function createCommerce(db, { stepMs = 20_000, now = Date.now } = {}) {
       // "Spice House 7" must not match "Spice House 17".
       const inRestaurant = (w) => (/^\d+$/.test(w) ? label.split(' ').includes(w) : label.includes(w));
       const matches = db.prepare('SELECT * FROM dishes WHERE restaurant_id = ?').all(r.id).map(toDish).filter((d) =>
-        words.every((w) => d.name.toLowerCase().includes(w) || inRestaurant(w))
+        (dishNamed ? inName(d) : words.every((w) => d.name.toLowerCase().includes(w) || inRestaurant(w)))
         && (!f.veg_only || d.veg_type === 'veg') && (!f.max_price || d.price <= f.max_price)
         && (!f.min_spice || d.spice_level >= f.min_spice) && (!f.max_spice || d.spice_level <= f.max_spice)
         && (!f.max_eta_minutes || d.prep_minutes + travel <= f.max_eta_minutes));
@@ -156,7 +159,7 @@ export function createCommerce(db, { stepMs = 20_000, now = Date.now } = {}) {
     if (max_total && cart.total > max_total) throw new UserError('over_limit', `The cart is ₹${cart.total}, above the ₹${max_total} limit for this request.`);
     const warnings = [];
     if (cart.over_budget) warnings.push(`This is ₹${cart.total - user.budget} over the usual budget of ₹${user.budget}.`);
-    if (cart.total > HIGH_VALUE) warnings.push(`This is above ₹${HIGH_VALUE}, so the user must confirm twice.`);
+    if (cart.total > HIGH_VALUE) warnings.push(`This is above ₹${HIGH_VALUE}, so it needs a second yes.`);
     return { ...cart, address: user.address, warnings, needs_second_confirmation: cart.total > HIGH_VALUE, ...newConfirmation(user, cart, 1), next_step: 'Show this to the user. Call place_order only after they say yes.' };
   }
 

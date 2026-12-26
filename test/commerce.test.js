@@ -117,3 +117,10 @@ test('accounts: passwords, tokens and profile words', async () => {
   assert.equal(users.userFromToken(t).id, u.id); users.deleteToken(t); assert.equal(users.userFromToken(t), null);
   assert.throws(() => users.createTestUser({ diet: 'veg', city: 'Pune', allergens: ['kryptonite'] }), { code: 'bad_profile' });
 });
+test('food words match dishes before restaurant names', () => {
+  const { shop, user } = setup();
+  const u = user({ city: 'Hyderabad' });
+  for (const r of shop.searchRestaurants(u, { query: 'biryani', limit: 20 }).restaurants) for (const d of r.dishes) assert.match(d.name, /Biryani/);
+  const seven = shop.searchRestaurants(user(), { query: 'Dosa Junction 7', limit: 20 }).restaurants;
+  assert.deepEqual(seven.map((r) => r.id), ['R007']);
+});

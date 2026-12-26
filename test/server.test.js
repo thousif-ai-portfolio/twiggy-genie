@@ -90,9 +90,10 @@ test('an allergy mentioned in chat is enforced on the model', async () => {
 });
 test('if the model forgets the preview, code adds it', async () => {
   const t = await token();
-  script.push(['add_to_cart', { dish_id: 'D0001' }], 'Added.');
+  script.push(['add_to_cart', { dish_id: 'D0001', quantity: '2', replace_cart: 'false', avoid_allergens: null }], 'Added.');
   const ev = await say(t, 'mysore masala dosa');
   assert.ok(ev.some((e) => e.event === 'preview')); assert.match(reply(ev), /Shall I place/);
+  assert.equal(ev.find((e) => e.event === 'preview').data.items[0].quantity, 2);
 });
 test('rules take over when the model is over its limit: order, edit, swap, confirm', async () => {
   const t = await token();
