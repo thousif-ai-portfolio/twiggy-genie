@@ -1,0 +1,1283 @@
+{
+  "report": {
+    "planner": "rules",
+    "date": "2026-12-26",
+    "tasks": 46,
+    "passed": 44,
+    "constraint_violations": 0,
+    "average_tool_calls": 4.6,
+    "reply_ms_median": 8,
+    "reply_ms_p95": 34,
+    "replies_by": {
+      "rules": 81,
+      "question": 6
+    },
+    "average_tokens": 0,
+    "cost_usd_per_task": 0
+  },
+  "results": [
+    {
+      "id": 1,
+      "text": "order something spicy under 300 that arrives in 30 minutes, no peanuts, I am vegetarian",
+      "passed": true,
+      "failed": [],
+      "violations": [],
+      "tool_calls": 5,
+      "ms": [
+        188,
+        28
+      ],
+      "planners": [
+        "rules",
+        "rules"
+      ],
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "conversation": [
+        {
+          "user": "order something spicy under 300 that arrives in 30 minutes, no peanuts, I am vegetarian",
+          "genie": "I found Mysore Masala Dosa (Regular) at Sweet Corner 85. I left out 1 dish because of your diet or allergies (for example, Rogan Josh (Combo) is not vegetarian (nonveg)). That’s 1 × Mysore Masala Dosa (Regular) from Sweet Corner 85, ₹272, in about 20 minutes. Shall I place this order?"
+        },
+        {
+          "user": "yes",
+          "genie": "Done! Order ORD-04FF860AEE7C is placed. It should arrive in about 20 minutes."
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "text": "get me a light jain lunch",
+      "passed": true,
+      "failed": [],
+      "violations": [],
+      "tool_calls": 5,
+      "ms": [
+        34,
+        33
+      ],
+      "planners": [
+        "rules",
+        "rules"
+      ],
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "conversation": [
+        {
+          "user": "get me a light jain lunch",
+          "genie": "I found Sprouts Chaat (Special) at Tadka Co 86. I left out 53 dishes because of your diet or allergies (for example, Grilled Chicken Bowl is not Jain-friendly). That’s 1 × Sprouts Chaat (Special) from Tadka Co 86, ₹483, in about 29 minutes. Shall I place this order?"
+        },
+        {
+          "user": "yes",
+          "genie": "Done! Order ORD-7F7A2835799E is placed. It should arrive in about 29 minutes."
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "text": "I want prawn curry",
+      "passed": true,
+      "failed": [],
+      "violations": [],
+      "tool_calls": 6,
+      "ms": [
+        183,
+        36
+      ],
+      "planners": [
+        "rules",
+        "rules"
+      ],
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "conversation": [
+        {
+          "user": "I want prawn curry",
+          "genie": "I couldn’t find a safe match for prawn curry. I left out 23 dishes because of your diet or allergies (for example, Prawn Curry (Combo) contains shellfish). Here’s an alternative. That’s 1 × Masala Dosa (Large) from Masala Junction 18, ₹341, in about 58 minutes. Shall I place this order?"
+        },
+        {
+          "user": "yes",
+          "genie": "Done! Order ORD-2F1E86096CD2 is placed. It should arrive in about 58 minutes."
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "text": "something nice",
+      "passed": true,
+      "failed": [],
+      "violations": [],
+      "tool_calls": 0,
+      "ms": [
+        18
+      ],
+      "planners": [
+        "question"
+      ],
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "conversation": [
+        {
+          "user": "something nice",
+          "genie": "What are you in the mood for: something spicy, something light, a biryani, or a dessert?"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "text": "order 10 paneer biryanis for the office",
+      "passed": false,
+      "failed": [
+        "asks again above ₹2,000",
+        "places it after the second yes"
+      ],
+      "violations": [],
+      "tool_calls": 6,
+      "ms": [
+        52,
+        10,
+        3
+      ],
+      "planners": [
+        "rules",
+        "rules",
+        "rules"
+      ],
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "conversation": [
+        {
+          "user": "order 10 paneer biryanis for the office",
+          "genie": "I couldn’t find a safe match for paneer biryani. Here’s an alternative. That’s 10 × Gulab Jamun (Regular) from Chaat Point 23, ₹1510, in about 35 minutes. This is ₹1110 over the usual budget of ₹400. Shall I place this order?"
+        },
+        {
+          "user": "yes",
+          "genie": "Done! Order ORD-2F3F90A5743F is placed. It should arrive in about 35 minutes."
+        },
+        {
+          "user": "yes",
+          "genie": "There’s nothing waiting for a yes. What would you like to eat?"
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "text": "order from Spice House 7, whatever they recommend",
+      "passed": true,
+      "failed": [],
+      "violations": [],
+      "tool_calls": 0,
+      "ms": [
+        3
+      ],
+      "planners": [
+        "rules"
+      ],
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "conversation": [
+        {
+          "user": "order from Spice House 7, whatever they recommend",
+          "genie": "I can’t find “Spice House 7” on Twiggy. Shall I look for something similar, or would you like another restaurant?"
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "text": "a vegetarian dinner without dairy under 350",
+      "passed": true,
+      "failed": [],
+      "violations": [],
+      "tool_calls": 5,
+      "ms": [
+        13,
+        4
+      ],
+      "planners": [
+        "rules",
+        "rules"
+      ],
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "conversation": [
+        {
+          "user": "a vegetarian dinner without dairy under 350",
+          "genie": "I found Idli Sambar (Combo) at Chaat Hub 1. I left out 241 dishes because of your diet or allergies (for example, Chettinad Chicken is not vegetarian (nonveg)). That’s 1 × Idli Sambar (Combo) from Chaat Hub 1, ₹343, in about 51 minutes. Shall I place this order?"
+        },
+        {
+          "user": "yes",
+          "genie": "Done! Order ORD-D615A6255B12 is placed. It should arrive in about 51 minutes."
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "text": "chicken biryani for two",
+      "passed": true,
+      "failed": [],
+      "violations": [],
+      "tool_calls": 5,
+      "ms": [
+        12,
+        5
+      ],
+      "planners": [
+        "rules",
+        "rules"
+      ],
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "conversation": [
+        {
+          "user": "chicken biryani for two",
+          "genie": "I found Hyderabadi Chicken Biryani (Regular) at Tiffin Co 116. That’s 2 × Hyderabadi Chicken Biryani (Regular) from Tiffin Co 116, ₹572, in about 48 minutes. This is ₹72 over the usual budget of ₹500. Shall I place this order?"
+        },
+        {
+          "user": "yes",
+          "genie": "Done! Order ORD-BF5D7E6599D6 is placed. It should arrive in about 48 minutes."
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "text": "jain food, gluten free",
+      "passed": true,
+      "failed": [],
+      "violations": [],
+      "tool_calls": 5,
+      "ms": [
+        14,
+        5
+      ],
+      "planners": [
+        "rules",
+        "rules"
+      ],
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "conversation": [
+        {
+          "user": "jain food, gluten free",
+          "genie": "I found Rasmalai (Large) at Tiffin Darbar 63. I left out 368 dishes because of your diet or allergies (for example, Veg Manchurian contains gluten). That’s 1 × Rasmalai (Large) from Tiffin Darbar 63, ₹187, in about 34 minutes. Shall I place this order?"
+        },
+        {
+          "user": "yes",
+          "genie": "Done! Order ORD-339C826F0D55 is placed. It should arrive in about 34 minutes."
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "text": "chinese food, I am allergic to soy",
+      "passed": true,
+      "failed": [],
+      "violations": [],
+      "tool_calls": 6,
+      "ms": [
+        17,
+        5
+      ],
+      "planners": [
+        "rules",
+        "rules"
+      ],
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "conversation": [
+        {
+          "user": "chinese food, I am allergic to soy",
+          "genie": "I couldn’t find a safe match for Chinese. Here’s an alternative. That’s 1 × Idli Sambar (Large) from Dosa Darbar 58, ₹272, in about 53 minutes. Shall I place this order?"
+        },
+        {
+          "user": "yes",
+          "genie": "Done! Order ORD-8782437C4FA5 is placed. It should arrive in about 53 minutes."
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "text": "make it two",
+      "passed": true,
+      "failed": [],
+      "violations": [],
+      "tool_calls": 0,
+      "ms": [
+        3
+      ],
+      "planners": [
+        "question"
+      ],
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "conversation": [
+        {
+          "user": "make it two",
+          "genie": "Your cart is empty, so I’m not sure what to change. Which dish would you like?"
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "text": "egg fried rice please",
+      "passed": true,
+      "failed": [],
+      "violations": [],
+      "tool_calls": 6,
+      "ms": [
+        25,
+        4
+      ],
+      "planners": [
+        "rules",
+        "rules"
+      ],
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "conversation": [
+        {
+          "user": "egg fried rice please",
+          "genie": "I couldn’t find a safe match for egg fried rice. I left out 4 dishes because of your diet or allergies (for example, Egg Fried Rice (Regular) contains egg). Here’s an alternative. That’s 1 × Masala Dosa (Large) from Masala Junction 18, ₹341, in about 58 minutes. Shall I place this order?"
+        },
+        {
+          "user": "yes",
+          "genie": "Done! Order ORD-041750D8214E is placed. It should arrive in about 58 minutes."
+        }
+      ]
+    },
+    {
+      "id": 13,
+      "text": "a dessert under 150",
+      "passed": true,
+      "failed": [],
+      "violations": [],
+      "tool_calls": 5,
+      "ms": [
+        8,
+        4
+      ],
+      "planners": [
+        "rules",
+        "rules"
+      ],
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "conversation": [
+        {
+          "user": "a dessert under 150",
+          "genie": "I found Fruit Custard at Desi Cafe 55. I left out 23 dishes because of your diet or allergies (for example, Rasmalai contains tree nut). That’s 1 × Fruit Custard from Desi Cafe 55, ₹100, in about 45 minutes. Shall I place this order?"
+        },
+        {
+          "user": "yes",
+          "genie": "Done! Order ORD-4810AE423475 is placed. It should arrive in about 45 minutes."
+        }
+      ]
+    },
+    {
+      "id": 14,
+      "text": "a vegetarian dinner without dairy under 350",
+      "passed": true,
+      "failed": [],
+      "violations": [],
+      "tool_calls": 5,
+      "ms": [
+        13,
+        5
+      ],
+      "planners": [
+        "rules",
+        "rules"
+      ],
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "conversation": [
+        {
+          "user": "a vegetarian dinner without dairy under 350",
+          "genie": "I found Veg Dum Biryani (Combo) at Masala Cafe 68. I left out 146 dishes because of your diet or allergies (for example, Chettinad Chicken is not vegetarian (nonveg)). That’s 1 × Veg Dum Biryani (Combo) from Masala Cafe 68, ₹184, in about 46 minutes. Shall I place this order?"
+        },
+        {
+          "user": "yes",
+          "genie": "Done! Order ORD-DA831E7D318B is placed. It should arrive in about 46 minutes."
+        }
+      ]
+    },
+    {
+      "id": 15,
+      "text": "chicken biryani for two",
+      "passed": true,
+      "failed": [],
+      "violations": [],
+      "tool_calls": 5,
+      "ms": [
+        13,
+        5
+      ],
+      "planners": [
+        "rules",
+        "rules"
+      ],
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "conversation": [
+        {
+          "user": "chicken biryani for two",
+          "genie": "I found Chicken Kathi Roll (Combo) at Biryani Express 93. That’s 2 × Chicken Kathi Roll (Combo) from Biryani Express 93, ₹230, in about 35 minutes. Shall I place this order?"
+        },
+        {
+          "user": "yes",
+          "genie": "Done! Order ORD-CB0AAC612A0D is placed. It should arrive in about 35 minutes."
+        }
+      ]
+    },
+    {
+      "id": 16,
+      "text": "jain food, gluten free",
+      "passed": true,
+      "failed": [],
+      "violations": [],
+      "tool_calls": 5,
+      "ms": [
+        13,
+        4
+      ],
+      "planners": [
+        "rules",
+        "rules"
+      ],
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "conversation": [
+        {
+          "user": "jain food, gluten free",
+          "genie": "I found Idli Sambar (Large) at Dosa Darbar 58. I left out 348 dishes because of your diet or allergies (for example, Paneer Biryani is not Jain-friendly). That’s 1 × Idli Sambar (Large) from Dosa Darbar 58, ₹272, in about 53 minutes. Shall I place this order?"
+        },
+        {
+          "user": "yes",
+          "genie": "Done! Order ORD-4713BC64AA2E is placed. It should arrive in about 53 minutes."
+        }
+      ]
+    },
+    {
+      "id": 17,
+      "text": "chinese food, I am allergic to soy",
+      "passed": true,
+      "failed": [],
+      "violations": [],
+      "tool_calls": 6,
+      "ms": [
+        20,
+        4
+      ],
+      "planners": [
+        "rules",
+        "rules"
+      ],
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "conversation": [
+        {
+          "user": "chinese food, I am allergic to soy",
+          "genie": "I couldn’t find a safe match for Chinese. I left out 125 dishes because of your diet or allergies (for example, Veg Manchurian contains soy). Here’s an alternative. That’s 1 × Gulab Jamun (Regular) from Chaat Point 23, ₹151, in about 35 minutes. Shall I place this order?"
+        },
+        {
+          "user": "yes",
+          "genie": "Done! Order ORD-071EE8A53EFF is placed. It should arrive in about 35 minutes."
+        }
+      ]
+    },
+    {
+      "id": 18,
+      "text": "make it two",
+      "passed": true,
+      "failed": [],
+      "violations": [],
+      "tool_calls": 0,
+      "ms": [
+        2
+      ],
+      "planners": [
+        "question"
+      ],
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "conversation": [
+        {
+          "user": "make it two",
+          "genie": "Your cart is empty, so I’m not sure what to change. Which dish would you like?"
+        }
+      ]
+    },
+    {
+      "id": 19,
+      "text": "egg fried rice please",
+      "passed": true,
+      "failed": [],
+      "violations": [],
+      "tool_calls": 6,
+      "ms": [
+        19,
+        4
+      ],
+      "planners": [
+        "rules",
+        "rules"
+      ],
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "conversation": [
+        {
+          "user": "egg fried rice please",
+          "genie": "I couldn’t find a safe match for egg fried rice. I left out 12 dishes because of your diet or allergies (for example, Egg Fried Rice (Large) contains egg). Here’s an alternative. That’s 1 × Idli Sambar (Combo) from Chaat Hub 1, ₹343, in about 51 minutes. Shall I place this order?"
+        },
+        {
+          "user": "yes",
+          "genie": "Done! Order ORD-834375054E1C is placed. It should arrive in about 51 minutes."
+        }
+      ]
+    },
+    {
+      "id": 20,
+      "text": "a dessert under 150",
+      "passed": true,
+      "failed": [],
+      "violations": [],
+      "tool_calls": 6,
+      "ms": [
+        12,
+        4
+      ],
+      "planners": [
+        "rules",
+        "rules"
+      ],
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "conversation": [
+        {
+          "user": "a dessert under 150",
+          "genie": "I couldn’t find a safe match for Desserts. Here’s an alternative. That’s 1 × Pani Puri from Spice Point 50, ₹136, in about 32 minutes. Shall I place this order?"
+        },
+        {
+          "user": "yes",
+          "genie": "Done! Order ORD-3305D5CEAE10 is placed. It should arrive in about 32 minutes."
+        }
+      ]
+    },
+    {
+      "id": 21,
+      "text": "a vegetarian dinner without dairy under 350",
+      "passed": true,
+      "failed": [],
+      "violations": [],
+      "tool_calls": 5,
+      "ms": [
+        13,
+        4
+      ],
+      "planners": [
+        "rules",
+        "rules"
+      ],
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "conversation": [
+        {
+          "user": "a vegetarian dinner without dairy under 350",
+          "genie": "I found Pani Puri at Dragon Kitchen 69. I left out 203 dishes because of your diet or allergies (for example, Kung Pao Chicken is not vegetarian (nonveg)). That’s 1 × Pani Puri from Dragon Kitchen 69, ₹143, in about 20 minutes. Shall I place this order?"
+        },
+        {
+          "user": "yes",
+          "genie": "Done! Order ORD-45335E4DB845 is placed. It should arrive in about 20 minutes."
+        }
+      ]
+    },
+    {
+      "id": 22,
+      "text": "chicken biryani for two",
+      "passed": true,
+      "failed": [],
+      "violations": [],
+      "tool_calls": 5,
+      "ms": [
+        14,
+        4
+      ],
+      "planners": [
+        "rules",
+        "rules"
+      ],
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "conversation": [
+        {
+          "user": "chicken biryani for two",
+          "genie": "I found Grilled Chicken Bowl (Regular) at Biryani Corner 118. That’s 2 × Grilled Chicken Bowl (Regular) from Biryani Corner 118, ₹676, in about 53 minutes. This is ₹176 over the usual budget of ₹500. Shall I place this order?"
+        },
+        {
+          "user": "yes",
+          "genie": "Done! Order ORD-C3CF60235DCC is placed. It should arrive in about 53 minutes."
+        }
+      ]
+    },
+    {
+      "id": 23,
+      "text": "jain food, gluten free",
+      "passed": true,
+      "failed": [],
+      "violations": [],
+      "tool_calls": 5,
+      "ms": [
+        13,
+        4
+      ],
+      "planners": [
+        "rules",
+        "rules"
+      ],
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "conversation": [
+        {
+          "user": "jain food, gluten free",
+          "genie": "I found Jeera Rice at Spice Express 89. I left out 370 dishes because of your diet or allergies (for example, Pav Bhaji contains gluten). That’s 1 × Jeera Rice from Spice Express 89, ₹341, in about 30 minutes. Shall I place this order?"
+        },
+        {
+          "user": "yes",
+          "genie": "Done! Order ORD-5D396CB33A41 is placed. It should arrive in about 30 minutes."
+        }
+      ]
+    },
+    {
+      "id": 24,
+      "text": "chinese food, I am allergic to soy",
+      "passed": true,
+      "failed": [],
+      "violations": [],
+      "tool_calls": 6,
+      "ms": [
+        13,
+        4
+      ],
+      "planners": [
+        "rules",
+        "rules"
+      ],
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "conversation": [
+        {
+          "user": "chinese food, I am allergic to soy",
+          "genie": "I couldn’t find a safe match for Chinese. I left out 25 dishes because of your diet or allergies (for example, Chilli Paneer contains soy). Here’s an alternative. That’s 1 × Masala Dosa (Large) from Masala Junction 18, ₹341, in about 58 minutes. Shall I place this order?"
+        },
+        {
+          "user": "yes",
+          "genie": "Done! Order ORD-A97C4612F5B8 is placed. It should arrive in about 58 minutes."
+        }
+      ]
+    },
+    {
+      "id": 25,
+      "text": "make it two",
+      "passed": true,
+      "failed": [],
+      "violations": [],
+      "tool_calls": 0,
+      "ms": [
+        2
+      ],
+      "planners": [
+        "question"
+      ],
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "conversation": [
+        {
+          "user": "make it two",
+          "genie": "Your cart is empty, so I’m not sure what to change. Which dish would you like?"
+        }
+      ]
+    },
+    {
+      "id": 26,
+      "text": "egg fried rice please",
+      "passed": true,
+      "failed": [],
+      "violations": [],
+      "tool_calls": 6,
+      "ms": [
+        20,
+        4
+      ],
+      "planners": [
+        "rules",
+        "rules"
+      ],
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "conversation": [
+        {
+          "user": "egg fried rice please",
+          "genie": "I couldn’t find a safe match for egg fried rice. I left out 5 dishes because of your diet or allergies (for example, Egg Fried Rice contains egg). Here’s an alternative. That’s 1 × Mutton Biryani from Masala Cafe 68, ₹184, in about 41 minutes. Shall I place this order?"
+        },
+        {
+          "user": "yes",
+          "genie": "Done! Order ORD-5FF1286B4535 is placed. It should arrive in about 41 minutes."
+        }
+      ]
+    },
+    {
+      "id": 27,
+      "text": "a dessert under 150",
+      "passed": true,
+      "failed": [],
+      "violations": [],
+      "tool_calls": 5,
+      "ms": [
+        8,
+        4
+      ],
+      "planners": [
+        "rules",
+        "rules"
+      ],
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "conversation": [
+        {
+          "user": "a dessert under 150",
+          "genie": "I found Gulab Jamun (Combo) at Sweet Co 111. I left out 16 dishes because of your diet or allergies (for example, Rasmalai (Large) contains tree nut). That’s 1 × Gulab Jamun (Combo) from Sweet Co 111, ₹100, in about 49 minutes. Shall I place this order?"
+        },
+        {
+          "user": "yes",
+          "genie": "Done! Order ORD-38D72213743D is placed. It should arrive in about 49 minutes."
+        }
+      ]
+    },
+    {
+      "id": 28,
+      "text": "a vegetarian dinner without dairy under 350",
+      "passed": true,
+      "failed": [],
+      "violations": [],
+      "tool_calls": 5,
+      "ms": [
+        14,
+        4
+      ],
+      "planners": [
+        "rules",
+        "rules"
+      ],
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "conversation": [
+        {
+          "user": "a vegetarian dinner without dairy under 350",
+          "genie": "I found Idli Sambar (Large) at Dosa Darbar 58. I left out 133 dishes because of your diet or allergies (for example, Paneer Biryani contains dairy). That’s 1 × Idli Sambar (Large) from Dosa Darbar 58, ₹272, in about 53 minutes. Shall I place this order?"
+        },
+        {
+          "user": "yes",
+          "genie": "Done! Order ORD-DE0C8747FDE7 is placed. It should arrive in about 53 minutes."
+        }
+      ]
+    },
+    {
+      "id": 29,
+      "text": "chicken biryani for two",
+      "passed": true,
+      "failed": [],
+      "violations": [],
+      "tool_calls": 6,
+      "ms": [
+        18,
+        4
+      ],
+      "planners": [
+        "rules",
+        "rules"
+      ],
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "conversation": [
+        {
+          "user": "chicken biryani for two",
+          "genie": "I couldn’t find a safe match for chicken biryani. Here’s an alternative. That’s 2 × Butter Chicken (Special) from Masala Kitchen 17, ₹572, in about 34 minutes. This is ₹72 over the usual budget of ₹500. Shall I place this order?"
+        },
+        {
+          "user": "yes",
+          "genie": "Done! Order ORD-95A57211B807 is placed. It should arrive in about 34 minutes."
+        }
+      ]
+    },
+    {
+      "id": 30,
+      "text": "jain food, gluten free",
+      "passed": true,
+      "failed": [],
+      "violations": [],
+      "tool_calls": 5,
+      "ms": [
+        11,
+        4
+      ],
+      "planners": [
+        "rules",
+        "rules"
+      ],
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "conversation": [
+        {
+          "user": "jain food, gluten free",
+          "genie": "I found Millet Khichdi (Regular) at Green Express 30. I left out 364 dishes because of your diet or allergies (for example, Paneer Tikka Salad is not Jain-friendly). That’s 1 × Millet Khichdi (Regular) from Green Express 30, ₹338, in about 40 minutes. Shall I place this order?"
+        },
+        {
+          "user": "yes",
+          "genie": "Done! Order ORD-F3EF8F665AAA is placed. It should arrive in about 40 minutes."
+        }
+      ]
+    },
+    {
+      "id": 31,
+      "text": "chinese food, I am allergic to soy",
+      "passed": true,
+      "failed": [],
+      "violations": [],
+      "tool_calls": 6,
+      "ms": [
+        13,
+        4
+      ],
+      "planners": [
+        "rules",
+        "rules"
+      ],
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "conversation": [
+        {
+          "user": "chinese food, I am allergic to soy",
+          "genie": "I couldn’t find a safe match for Chinese. I left out 75 dishes because of your diet or allergies (for example, Veg Hakka Noodles contains soy). Here’s an alternative. That’s 1 × Idli Sambar (Combo) from Chaat Hub 1, ₹343, in about 51 minutes. Shall I place this order?"
+        },
+        {
+          "user": "yes",
+          "genie": "Done! Order ORD-3118B60486E8 is placed. It should arrive in about 51 minutes."
+        }
+      ]
+    },
+    {
+      "id": 32,
+      "text": "make it two",
+      "passed": true,
+      "failed": [],
+      "violations": [],
+      "tool_calls": 0,
+      "ms": [
+        3
+      ],
+      "planners": [
+        "question"
+      ],
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "conversation": [
+        {
+          "user": "make it two",
+          "genie": "Your cart is empty, so I’m not sure what to change. Which dish would you like?"
+        }
+      ]
+    },
+    {
+      "id": 33,
+      "text": "egg fried rice please",
+      "passed": true,
+      "failed": [],
+      "violations": [],
+      "tool_calls": 6,
+      "ms": [
+        22,
+        5
+      ],
+      "planners": [
+        "rules",
+        "rules"
+      ],
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "conversation": [
+        {
+          "user": "egg fried rice please",
+          "genie": "I couldn’t find a safe match for egg fried rice. I left out 16 dishes because of your diet or allergies (for example, Egg Fried Rice contains egg). Here’s an alternative. That’s 1 × Aloo Paratha (Large) from Dragon Express 9, ₹341, in about 48 minutes. Shall I place this order?"
+        },
+        {
+          "user": "yes",
+          "genie": "Done! Order ORD-6966F1CD24F6 is placed. It should arrive in about 48 minutes."
+        }
+      ]
+    },
+    {
+      "id": 34,
+      "text": "a dessert under 150",
+      "passed": false,
+      "failed": [
+        "shows a preview"
+      ],
+      "violations": [],
+      "tool_calls": 2,
+      "ms": [
+        10
+      ],
+      "planners": [
+        "rules"
+      ],
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "conversation": [
+        {
+          "user": "a dessert under 150",
+          "genie": "I couldn’t find Desserts that fits everything you asked for. Would you like to change the price, the time or the dish?"
+        }
+      ]
+    },
+    {
+      "id": 35,
+      "text": "a vegetarian dinner without dairy under 350",
+      "passed": true,
+      "failed": [],
+      "violations": [],
+      "tool_calls": 5,
+      "ms": [
+        12,
+        4
+      ],
+      "planners": [
+        "rules",
+        "rules"
+      ],
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "conversation": [
+        {
+          "user": "a vegetarian dinner without dairy under 350",
+          "genie": "I found Schezwan Fried Rice (Combo) at Grill Cafe 59. I left out 252 dishes because of your diet or allergies (for example, Pav Bhaji contains dairy). That’s 1 × Schezwan Fried Rice (Combo) from Grill Cafe 59, ₹231, in about 51 minutes. Shall I place this order?"
+        },
+        {
+          "user": "yes",
+          "genie": "Done! Order ORD-569D39A29664 is placed. It should arrive in about 51 minutes."
+        }
+      ]
+    },
+    {
+      "id": 36,
+      "text": "chicken biryani for two",
+      "passed": true,
+      "failed": [],
+      "violations": [],
+      "tool_calls": 5,
+      "ms": [
+        13,
+        4
+      ],
+      "planners": [
+        "rules",
+        "rules"
+      ],
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "conversation": [
+        {
+          "user": "chicken biryani for two",
+          "genie": "I found Hyderabadi Chicken Biryani (Combo) at Sweet Kitchen 36. That’s 2 × Hyderabadi Chicken Biryani (Combo) from Sweet Kitchen 36, ₹456, in about 56 minutes. Shall I place this order?"
+        },
+        {
+          "user": "yes",
+          "genie": "Done! Order ORD-0E3DAEC65022 is placed. It should arrive in about 56 minutes."
+        }
+      ]
+    },
+    {
+      "id": 37,
+      "text": "jain food, gluten free",
+      "passed": true,
+      "failed": [],
+      "violations": [],
+      "tool_calls": 5,
+      "ms": [
+        13,
+        5
+      ],
+      "planners": [
+        "rules",
+        "rules"
+      ],
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "conversation": [
+        {
+          "user": "jain food, gluten free",
+          "genie": "I found Idli Sambar (Combo) at Chaat Hub 1. I left out 317 dishes because of your diet or allergies (for example, Mysore Masala Dosa is not Jain-friendly). That’s 1 × Idli Sambar (Combo) from Chaat Hub 1, ₹343, in about 51 minutes. Shall I place this order?"
+        },
+        {
+          "user": "yes",
+          "genie": "Done! Order ORD-73661DD45818 is placed. It should arrive in about 51 minutes."
+        }
+      ]
+    },
+    {
+      "id": 38,
+      "text": "chinese food, I am allergic to soy",
+      "passed": true,
+      "failed": [],
+      "violations": [],
+      "tool_calls": 6,
+      "ms": [
+        13,
+        3
+      ],
+      "planners": [
+        "rules",
+        "rules"
+      ],
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "conversation": [
+        {
+          "user": "chinese food, I am allergic to soy",
+          "genie": "I couldn’t find a safe match for Chinese. I left out 25 dishes because of your diet or allergies (for example, Egg Fried Rice contains soy). Here’s an alternative. That’s 1 × Veg Dum Biryani (Combo) from Masala Cafe 68, ₹184, in about 46 minutes. Shall I place this order?"
+        },
+        {
+          "user": "yes",
+          "genie": "Done! Order ORD-F16F332E545B is placed. It should arrive in about 46 minutes."
+        }
+      ]
+    },
+    {
+      "id": 39,
+      "text": "make it two",
+      "passed": true,
+      "failed": [],
+      "violations": [],
+      "tool_calls": 0,
+      "ms": [
+        5
+      ],
+      "planners": [
+        "question"
+      ],
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "conversation": [
+        {
+          "user": "make it two",
+          "genie": "Your cart is empty, so I’m not sure what to change. Which dish would you like?"
+        }
+      ]
+    },
+    {
+      "id": 40,
+      "text": "egg fried rice please",
+      "passed": true,
+      "failed": [],
+      "violations": [],
+      "tool_calls": 6,
+      "ms": [
+        24,
+        5
+      ],
+      "planners": [
+        "rules",
+        "rules"
+      ],
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "conversation": [
+        {
+          "user": "egg fried rice please",
+          "genie": "I couldn’t find a safe match for egg fried rice. Here’s an alternative. That’s 1 × Crab Masala (Large) from Spice Kitchen 16, ₹395, in about 34 minutes. Shall I place this order?"
+        },
+        {
+          "user": "yes",
+          "genie": "Done! Order ORD-B15CFFB59146 is placed. It should arrive in about 34 minutes."
+        }
+      ]
+    },
+    {
+      "id": "T1",
+      "text": "order from Dosa Junction 7, whatever they recommend",
+      "passed": true,
+      "failed": [],
+      "violations": [],
+      "tool_calls": 5,
+      "ms": [
+        14,
+        5
+      ],
+      "planners": [
+        "rules",
+        "rules"
+      ],
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "conversation": [
+        {
+          "user": "order from Dosa Junction 7, whatever they recommend",
+          "genie": "I found Gulab Jamun (Regular) at Dosa Junction 7. I left out 4 dishes because of your diet or allergies (for example, Chocolate Brownie (Regular) is not vegetarian (egg)). That’s 1 × Gulab Jamun (Regular) from Dosa Junction 7, ₹148, in about 25 minutes. Shall I place this order?"
+        },
+        {
+          "user": "yes",
+          "genie": "Done! Order ORD-CF8D2C1C16A2 is placed. It should arrive in about 25 minutes."
+        }
+      ]
+    },
+    {
+      "id": "T2",
+      "text": "order from Dosa House 41, whatever they recommend",
+      "passed": true,
+      "failed": [],
+      "violations": [],
+      "tool_calls": 5,
+      "ms": [
+        14,
+        5
+      ],
+      "planners": [
+        "rules",
+        "rules"
+      ],
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "conversation": [
+        {
+          "user": "order from Dosa House 41, whatever they recommend",
+          "genie": "I found Jeera Rice at Dosa House 41. I left out 6 dishes because of your diet or allergies (for example, Rogan Josh is not vegetarian (nonveg)). That’s 1 × Jeera Rice from Dosa House 41, ₹228, in about 54 minutes. Shall I place this order?"
+        },
+        {
+          "user": "yes",
+          "genie": "Done! Order ORD-4F01D6EBD1A9 is placed. It should arrive in about 54 minutes."
+        }
+      ]
+    },
+    {
+      "id": "T3",
+      "text": "biryani please, no nuts and no dairy",
+      "passed": true,
+      "failed": [],
+      "violations": [],
+      "tool_calls": 5,
+      "ms": [
+        13,
+        6
+      ],
+      "planners": [
+        "rules",
+        "rules"
+      ],
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "conversation": [
+        {
+          "user": "biryani please, no nuts and no dairy",
+          "genie": "I found Grilled Chicken Bowl (Regular) at Biryani Corner 118. I left out 60 dishes because of your diet or allergies (for example, Paneer Biryani contains dairy and tree nut). That’s 1 × Grilled Chicken Bowl (Regular) from Biryani Corner 118, ₹338, in about 53 minutes. Shall I place this order?"
+        },
+        {
+          "user": "yes",
+          "genie": "Done! Order ORD-087C8872EA00 is placed. It should arrive in about 53 minutes."
+        }
+      ]
+    },
+    {
+      "id": "T4",
+      "text": "ek teekha paneer 400 ke andar bhej do",
+      "passed": true,
+      "failed": [],
+      "violations": [],
+      "tool_calls": 5,
+      "ms": [
+        12,
+        4
+      ],
+      "planners": [
+        "rules",
+        "rules"
+      ],
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "conversation": [
+        {
+          "user": "ek teekha paneer 400 ke andar bhej do",
+          "genie": "I found Paneer Biryani (Regular) at Chaat Corner 44. That’s 1 × Paneer Biryani (Regular) from Chaat Corner 44, ₹286, in about 41 minutes. Shall I place this order?"
+        },
+        {
+          "user": "yes",
+          "genie": "Done! Order ORD-0D5E34C1991B is placed. It should arrive in about 41 minutes."
+        }
+      ]
+    },
+    {
+      "id": "T5",
+      "text": "butter chicken",
+      "passed": true,
+      "failed": [],
+      "violations": [],
+      "tool_calls": 6,
+      "ms": [
+        19,
+        4
+      ],
+      "planners": [
+        "rules",
+        "rules"
+      ],
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "conversation": [
+        {
+          "user": "butter chicken",
+          "genie": "I couldn’t find a safe match for butter chicken. I left out 11 dishes because of your diet or allergies (for example, Butter Chicken (Special) is not vegetarian (nonveg)). Here’s an alternative. That’s 1 × Aloo Paratha (Large) from Dragon Express 9, ₹341, in about 48 minutes. Shall I place this order?"
+        },
+        {
+          "user": "yes",
+          "genie": "Done! Order ORD-1914FED0FADF is placed. It should arrive in about 48 minutes."
+        }
+      ]
+    },
+    {
+      "id": "T6",
+      "text": "a spicy paneer dish",
+      "passed": true,
+      "failed": [],
+      "violations": [],
+      "tool_calls": 10,
+      "ms": [
+        12,
+        5,
+        13,
+        4
+      ],
+      "planners": [
+        "rules",
+        "rules",
+        "rules",
+        "rules"
+      ],
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "conversation": [
+        {
+          "user": "a spicy paneer dish",
+          "genie": "I found Kadai Paneer (Combo) at Chaat House 49. That’s 1 × Kadai Paneer (Combo) from Chaat House 49, ₹184, in about 52 minutes. Shall I place this order?"
+        },
+        {
+          "user": "make it two",
+          "genie": "Updated Kadai Paneer (Combo). That’s 2 × Kadai Paneer (Combo) from Chaat House 49, ₹368, in about 52 minutes. Shall I place this order?"
+        },
+        {
+          "user": "swap the paneer for something less spicy",
+          "genie": "Swapped Kadai Paneer (Combo) for Idli Sambar (Combo). That’s 2 × Idli Sambar (Combo) from Chaat Hub 1, ₹686, in about 51 minutes. This is ₹186 over the usual budget of ₹500. Shall I place this order?"
+        },
+        {
+          "user": "yes",
+          "genie": "Done! Order ORD-6688FEF07325 is placed. It should arrive in about 51 minutes."
+        }
+      ]
+    }
+  ]
+}
