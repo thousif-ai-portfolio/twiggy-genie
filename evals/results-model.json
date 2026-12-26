@@ -3,16 +3,17 @@
     "planner": "llama3.2:3b",
     "date": "2026-12-26",
     "tasks": 10,
-    "passed": 4,
+    "passed": 3,
     "constraint_violations": 0,
-    "average_tool_calls": 0.7,
-    "reply_ms_median": 48600,
-    "reply_ms_p95": 93659,
+    "average_tool_calls": 2,
+    "reply_ms_median": 20846,
+    "reply_ms_p95": 50272,
     "replies_by": {
+      "rules": 3,
       "model": 10,
       "question": 2
     },
-    "average_tokens": 1797,
+    "average_tokens": 2321,
     "cost_usd_per_task": 0
   },
   "results": [
@@ -21,22 +22,28 @@
       "text": "order something spicy under 300 that arrives in 30 minutes, no peanuts, I am vegetarian",
       "passed": false,
       "failed": [
-        "shows a preview"
+        "places the order after yes"
       ],
       "violations": [],
-      "tool_calls": 0,
+      "tool_calls": 4,
       "ms": [
-        46217
+        22434,
+        50272
       ],
       "planners": [
+        "rules",
         "model"
       ],
-      "input_tokens": 1338,
-      "output_tokens": 15,
+      "input_tokens": 3352,
+      "output_tokens": 90,
       "conversation": [
         {
           "user": "order something spicy under 300 that arrives in 30 minutes, no peanuts, I am vegetarian",
-          "genie": "{\"name\":\"preview_order\",\"parameters{\"avoid_allergens\":[]}"
+          "genie": "I found Mysore Masala Dosa (Regular) at Sweet Corner 85. I left out 1 dish because of your diet or allergies (for example, Rogan Josh (Combo) is not vegetarian (nonveg)). That’s 1 × Mysore Masala Dosa (Regular) from Sweet Corner 85, ₹272, in about 20 minutes. Shall I place this order?"
+        },
+        {
+          "user": "yes",
+          "genie": "Sorry to say, the tool said we can't check for peanuts (that's in your list) and also tree nuts. I found Palak Paneer (SPICY) at various places, under ₹200, and can be ordered in about 30 minutes. Shall I place this order?"
         }
       ]
     },
@@ -50,39 +57,41 @@
       "violations": [],
       "tool_calls": 1,
       "ms": [
-        65113
+        23678
       ],
       "planners": [
         "model"
       ],
-      "input_tokens": 1738,
-      "output_tokens": 68,
+      "input_tokens": 1774,
+      "output_tokens": 100,
       "conversation": [
         {
           "user": "get me a light jain lunch",
-          "genie": "Sabse acchi option hain Indian fast food wale restaurants. \"Chaat bhi lete hai\" kuch aur search karwana chahte ho?"
+          "genie": "Kya aap chaayein ki mujhe koi light jain veg dish search karo jismein dairy aur anya paudhe se maile ingredients nahi ho?"
         }
       ]
     },
     {
       "id": 3,
       "text": "I want prawn curry",
-      "passed": true,
-      "failed": [],
+      "passed": false,
+      "failed": [
+        "explains or offers an alternative"
+      ],
       "violations": [],
-      "tool_calls": 0,
+      "tool_calls": 1,
       "ms": [
-        93659
+        12726
       ],
       "planners": [
         "model"
       ],
-      "input_tokens": 1326,
-      "output_tokens": 155,
+      "input_tokens": 1711,
+      "output_tokens": 41,
       "conversation": [
         {
           "user": "I want prawn curry",
-          "genie": "{\"name\":\"search_restaurants\",\"parameters\":{\"query\":\"prawn curry\", \"cuisine\":\"Seafood\", \"limit\":0, \"max_eta_minutes\":0, \"max_price\":500, \"max_spice\":2, \"min_rating\":0, \"min_spice\":0, \"veg_only\":0, \"avoid_allergens\":}[{\"name\":\"search_restaurants\",\"parameters\":{\"query\":\"prawn curry\", \"cuisine\":\"Seafood\", \"limit\":0, \"max_eta_minutes\":0, \"max_price\":500, \"max_spice\":2, \"min_rating\":0, \"min_spice\":0, \"veg_only\":0, \"avoid_allergens\":>{\"shellfish\":true}}]"
+          "genie": "Kya aap is prawn curry ko order karna chahte hain?"
         }
       ]
     },
@@ -94,7 +103,7 @@
       "violations": [],
       "tool_calls": 0,
       "ms": [
-        46
+        7
       ],
       "planners": [
         "question"
@@ -111,22 +120,30 @@
     {
       "id": "T1",
       "text": "order from Dosa Junction 7, whatever they recommend",
-      "passed": true,
-      "failed": [],
+      "passed": false,
+      "failed": [
+        "places the order after yes"
+      ],
       "violations": [],
-      "tool_calls": 1,
+      "tool_calls": 4,
       "ms": [
-        69703
+        14279,
+        49440
       ],
       "planners": [
+        "rules",
         "model"
       ],
-      "input_tokens": 1766,
-      "output_tokens": 79,
+      "input_tokens": 3314,
+      "output_tokens": 117,
       "conversation": [
         {
           "user": "order from Dosa Junction 7, whatever they recommend",
-          "genie": "Mujhe bataiye, kitne dishon aap khaana chahte hain? (Tell me how many dishes you want to try.)"
+          "genie": "I found Gulab Jamun (Regular) at Dosa Junction 7. I left out 4 dishes because of your diet or allergies (for example, Chocolate Brownie (Regular) is not vegetarian (egg)). That’s 1 × Gulab Jamun (Regular) from Dosa Junction 7, ₹148, in about 25 minutes. Shall I place this order?"
+        },
+        {
+          "user": "yes",
+          "genie": "I made a mistake. I don't have information on all your diet preferences. A safe alternative is the Ras Malai (Regular) from Dosa Junction 7, ₹148. Shall I place this order?"
         }
       ]
     },
@@ -138,17 +155,17 @@
       "violations": [],
       "tool_calls": 1,
       "ms": [
-        91772
+        16932
       ],
       "planners": [
         "model"
       ],
-      "input_tokens": 2669,
-      "output_tokens": 94,
+      "input_tokens": 1710,
+      "output_tokens": 79,
       "conversation": [
         {
           "user": "order from Dosa House 41, whatever they recommend",
-          "genie": "Dosa Darbar 101 is a popular spot in Pune. They offer a variety of dosas. Shall I pick one of them for you?"
+          "genie": "Arre, cart khali hai! Pehle kuch bhojan add karo. Saath maa ke, Dosa House 41 se recommend kya hai?\n\n(Translation: Oh, the cart is empty! First add some food. See what the Dosa House 41 recommends.)"
         }
       ]
     },
@@ -162,41 +179,45 @@
       "violations": [],
       "tool_calls": 1,
       "ms": [
-        54486
+        15858
       ],
       "planners": [
         "model"
       ],
-      "input_tokens": 1782,
-      "output_tokens": 81,
+      "input_tokens": 1766,
+      "output_tokens": 62,
       "conversation": [
         {
           "user": "biryani please, no nuts and no dairy",
-          "genie": "Kya aap paneer biryani pe vichar karte hai, kyunki yah milk aur phalon se bani thi?"
+          "genie": "Sorry, did you mean a specific type of biryani? Is it a Hyderabadi biryani, Veg biryani or something else?"
         }
       ]
     },
     {
       "id": "T4",
       "text": "ek teekha paneer 400 ke andar bhej do",
-      "passed": false,
-      "failed": [
-        "shows a preview"
-      ],
+      "passed": true,
+      "failed": [],
       "violations": [],
-      "tool_calls": 1,
+      "tool_calls": 5,
       "ms": [
-        48600
+        19809,
+        49588
       ],
       "planners": [
+        "rules",
         "model"
       ],
-      "input_tokens": 1744,
-      "output_tokens": 74,
+      "input_tokens": 3351,
+      "output_tokens": 160,
       "conversation": [
         {
           "user": "ek teekha paneer 400 ke andar bhej do",
-          "genie": "aapke paas ek teekha paneer hai, lekin humein yah pata karni hai ki aap kise restaurant me ek teekha paneer kee khaana khaana hai. yah restaurant kahan hai?"
+          "genie": "I found Paneer Biryani (Regular) at Chaat Corner 44. That’s 1 × Paneer Biryani (Regular) from Chaat Corner 44, ₹286, in about 41 minutes. Shall I place this order?"
+        },
+        {
+          "user": "yes",
+          "genie": "Your order has been successfully placed. Your order number is ORD-1E4E4A48AE7B. We will deliver your order to City centre, Mumbai in approximately 41 minutes. Shall I proceed and update the app with the new order?"
         }
       ]
     },
@@ -210,17 +231,17 @@
       "violations": [],
       "tool_calls": 1,
       "ms": [
-        43693
+        20846
       ],
       "planners": [
         "model"
       ],
-      "input_tokens": 1722,
-      "output_tokens": 43,
+      "input_tokens": 1739,
+      "output_tokens": 89,
       "conversation": [
         {
           "user": "butter chicken",
-          "genie": "Kya Butter Chicken ki bhi order karni chahein?"
+          "genie": "Khaasam nahin dikhra, aur lagbhag ₹200 se ₹300 ke beech mehga hoga. Kya aap usse ek try karni chahte hain?"
         }
       ]
     },
@@ -234,23 +255,23 @@
         "less spicy"
       ],
       "violations": [],
-      "tool_calls": 1,
+      "tool_calls": 2,
       "ms": [
-        24211,
-        12,
-        37250
+        22031,
+        19,
+        41025
       ],
       "planners": [
         "model",
         "question",
         "model"
       ],
-      "input_tokens": 3171,
-      "output_tokens": 100,
+      "input_tokens": 3622,
+      "output_tokens": 129,
       "conversation": [
         {
           "user": "a spicy paneer dish",
-          "genie": "How crispy do you like your paneer? Do you prefer light or dark."
+          "genie": "Khaas paneer ya paneer tikka masala na spicy items available. Apko paneer tikka masala ya palak paneer pasand hai?"
         },
         {
           "user": "make it two",
@@ -258,7 +279,7 @@
         },
         {
           "user": "swap the paneer for something less spicy",
-          "genie": "{\"name\":\"update_cart\",\"parameters \"{\"dish_id\":\"your panedish\",\"replace_cart\":false,\"quantity\":2}\"}"
+          "genie": "Sabse achi option palak paneer hai, jo thoda muthiya hua hota hai. Yeh aapki pasand hai?"
         }
       ]
     }
