@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Twiggy Genie</title>
+<link rel="icon" href="icon.svg"><link rel="stylesheet" href="style.css">
+<script src="app.js" type="module"></script>
+</head>
+<body>
+<header>
+  <h1>Twiggy Genie</h1>
+  <nav id="nav" hidden>
+    <button id="open-profile" type="button">Profile</button>
+    <button id="open-connect" type="button">Connect an AI app</button>
+    <button id="logout" type="button">Log out</button>
+  </nav>
+</header>
+
+<main id="auth" class="auth" hidden>
+  <h2 id="auth-title">Create your account</h2>
+  <p>Tell Genie what you eat once. It checks every dish after that.</p>
+  <form id="auth-form">
+    <label>Email <input name="email" type="email" autocomplete="email" required></label>
+    <label>Password <input name="password" type="password" autocomplete="new-password" minlength="8" required></label>
+    <div id="signup-fields"></div>
+    <p class="error" role="alert"></p>
+    <button class="primary">Sign up</button>
+  </form>
+  <button id="auth-switch" class="link" type="button">I already have an account</button>
+</main>
+
+<main id="shop" class="shop" hidden>
+  <section class="chat" aria-label="Chat with Genie">
+    <div id="log" role="log" aria-live="polite"></div>
+    <div id="ideas"></div>
+    <form id="composer">
+      <input id="message" maxlength="500" autocomplete="off" placeholder="What would you like to eat?" aria-label="Message to Genie">
+      <button id="mic" type="button" hidden>Speak</button>
+      <button class="primary">Send</button>
+    </form>
+  </section>
+  <aside aria-label="Cart and order">
+    <h2>Your cart</h2><div id="cart"></div>
+    <div id="order" hidden></div>
+  </aside>
+</main>
+
+<dialog id="profile"><form id="profile-form">
+  <h2>Your profile</h2><div id="profile-fields"></div>
+  <p class="error" role="alert"></p>
+  <div class="row"><button class="primary">Save</button><button type="button" data-close>Close</button></div>
+</form></dialog>
+
+<dialog id="connect">
+  <h2>Connect an AI app</h2>
+  <p>Order from Claude Desktop, Cursor or any app that supports MCP. Use this address and a token.</p>
+  <label>Address <input id="mcp-url" readonly></label>
+  <label>Token <input id="mcp-token" readonly placeholder="Not created yet"></label>
+  <p>Anyone with the token can order as you. We show it only once.</p>
+  <p class="error" role="alert"></p>
+  <div class="row"><button id="make-token" class="primary" type="button">Create token</button><button type="button" data-close>Close</button></div>
+</dialog>
+
+<template id="fields">
+  <label>Name <input name="name" maxlength="60" autocomplete="name" required></label>
+  <label>City <select name="city"><option>Bengaluru<option>Mumbai<option>Delhi<option>Hyderabad<option>Chennai<option>Pune</select></label>
+  <label>Delivery address <input name="address" maxlength="200" autocomplete="street-address" required></label>
+  <label>Diet <select name="diet"><option value="veg">Vegetarian<option value="jain">Jain<option value="eggetarian">Vegetarian and eggs<option value="nonveg">Everything</select></label>
+  <fieldset><legend>Allergies</legend>
+    <label><input type="checkbox" name="allergens" value="dairy"> Dairy</label><label><input type="checkbox" name="allergens" value="gluten"> Gluten</label>
+    <label><input type="checkbox" name="allergens" value="soy"> Soy</label><label><input type="checkbox" name="allergens" value="peanut"> Peanut</label>
+    <label><input type="checkbox" name="allergens" value="tree_nut"> Tree nuts</label><label><input type="checkbox" name="allergens" value="egg"> Egg</label>
+    <label><input type="checkbox" name="allergens" value="shellfish"> Shellfish</label>
+  </fieldset>
+  <label>Usual budget per order (₹) <input name="budget" type="number" min="1" max="100000" value="500" required></label>
+</template>
+</body>
+</html>
